@@ -1,0 +1,138 @@
+/* Typography — semantic typography tokens only. No primitive literals (G1). */
+.ds-typography {
+  margin: 0;
+  color: var(--color-text);
+  font-feature-settings: "kern" 0;
+}
+
+/* Header 22pt */
+.ds-typography--header-22pt-regular {
+  font-family: var(--font-type-header-22pt-regular);
+  font-size: var(--text-type-header-22pt-regular);
+  font-weight: var(--font-weight-type-header-22pt-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-header-22pt-regular);
+}
+.ds-typography--header-22pt-semibold {
+  font-family: var(--font-type-header-22pt-semibold);
+  font-size: var(--text-type-header-22pt-semibold);
+  font-weight: var(--font-weight-type-header-22pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-header-22pt-semibold);
+}
+
+/* Body Copy 18pt */
+.ds-typography--body-copy-18pt-regular {
+  font-family: var(--font-type-body-copy-18pt-regular);
+  font-size: var(--text-type-body-copy-18pt-regular);
+  font-weight: var(--font-weight-type-body-copy-18pt-regular);
+  line-height: 1.333;
+  letter-spacing: var(--tracking-type-body-copy-18pt-regular);
+}
+.ds-typography--body-copy-18pt-medium {
+  font-family: var(--font-type-body-copy-18pt-medium);
+  font-size: var(--text-type-body-copy-18pt-medium);
+  font-weight: var(--font-weight-type-body-copy-18pt-medium);
+  line-height: 1.333;
+  letter-spacing: var(--tracking-type-body-copy-18pt-medium);
+}
+.ds-typography--body-copy-18pt-semibold {
+  font-family: var(--font-type-body-copy-18pt-semibold);
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-18pt-semibold);
+}
+
+/* Body Copy 16pt */
+.ds-typography--body-copy-16pt-regular {
+  font-family: var(--font-type-body-copy-16pt-regular);
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular);
+}
+.ds-typography--body-copy-16pt-semibold {
+  font-family: var(--font-type-body-copy-16pt-semibold);
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-16pt-semibold);
+}
+.ds-typography--body-copy-16pt-regular-underlined {
+  font-family: var(--font-type-body-copy-16pt-regular-underlined);
+  font-size: var(--text-type-body-copy-16pt-regular-underlined);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular-underlined);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-16pt-regular-underlined);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/* Body Copy 14pt */
+.ds-typography--body-copy-14pt-regular {
+  font-family: var(--font-type-body-copy-14pt-regular);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-14pt-regular);
+}
+.ds-typography--body-copy-14pt-semibold {
+  font-family: var(--font-type-body-copy-14pt-semibold);
+  font-size: var(--text-type-body-copy-14pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-14pt-semibold);
+}
+
+/* Body Copy 13pt */
+.ds-typography--body-copy-13pt-regular {
+  font-family: var(--font-type-body-copy-13pt-regular);
+  font-size: var(--text-type-body-copy-13pt-regular);
+  font-weight: var(--font-weight-type-body-copy-13pt-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-13pt-regular);
+}
+.ds-typography--body-copy-13pt-semibold {
+  font-family: var(--font-type-body-copy-13pt-semibold);
+  font-size: var(--text-type-body-copy-13pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-13pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-13pt-semibold);
+}
+
+/* Body Copy 12pt */
+.ds-typography--body-copy-12pt-regular {
+  font-family: var(--font-type-body-copy-12pt-regular);
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-12pt-regular);
+}
+.ds-typography--body-copy-12pt-semibold {
+  font-family: var(--font-type-body-copy-12pt-semibold);
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold);
+}
+.ds-typography--body-copy-12pt-semibold-underlined {
+  font-family: var(--font-type-body-copy-12pt-semibold-underlined);
+  font-size: var(--text-type-body-copy-12pt-semibold-underlined);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold-underlined);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-body-copy-12pt-semibold-underlined);
+  text-decoration: underline;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+/* Micro Text 10pt */
+.ds-typography--mirco-text-10pt-semibold {
+  font-family: var(--font-type-mirco-text-10pt-semibold);
+  font-size: var(--text-type-mirco-text-10pt-semibold);
+  font-weight: var(--font-weight-type-mirco-text-10pt-semibold);
+  line-height: 1;
+  letter-spacing: var(--tracking-type-mirco-text-10pt-semibold);
+}

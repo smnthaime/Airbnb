@@ -10,6 +10,8 @@ export interface DropdownOption {
   value: string;
   label: string;
   disabled?: boolean;
+  /** Optional icon shown on the left (Figma: CC icon). */
+  icon?: ReactNode;
 }
 
 // div 의 defaultValue 는 string | number | readonly string[] 이라 우리 string 과 충돌한다.
@@ -147,11 +149,16 @@ export const Dropdown = forwardRef<HTMLDivElement, DropdownProps>(function Dropd
               aria-selected={option.value === selected}
               aria-disabled={option.disabled || undefined}
               data-active={i === activeIndex || undefined}
-              // 포커스를 옮기지 않으므로 mousedown 으로 처리한다(blur 보다 먼저 일어난다).
               onMouseDown={(e) => { e.preventDefault(); choose(i); }}
               onMouseEnter={() => setActiveIndex(i)}
             >
-              {option.label}
+              {option.icon && <span className="ds-dropdown__option-icon">{option.icon}</span>}
+              <span className="ds-dropdown__option-label">{option.label}</span>
+              {option.value === selected && (
+                <svg className="ds-dropdown__checkmark" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#222222" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false">
+                  <path d="M20 6L9 17l-5-5" />
+                </svg>
+              )}
             </li>
           ))}
         </ul>

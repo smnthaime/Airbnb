@@ -14,15 +14,15 @@
 .ds-accordion__trigger {
   display: flex;
   align-items: center;
-  gap: calc(var(--spacing) * 3);
+  gap: calc(var(--spacing) * 4);
   width: 100%;
-  padding: calc(var(--spacing) * 4);
+  padding: calc(var(--spacing) * 6) 0;
   border: 0;
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: var(--text-body-1);
-  font-weight: var(--font-weight-medium);
+  font-size: var(--text-type-header-22pt-regular);
+  font-weight: var(--font-weight-type-header-22pt-regular);
   text-align: left;
   cursor: pointer;
   transition: background var(--duration-fast) var(--ease-standard);
@@ -44,7 +44,7 @@
 
 .ds-accordion__chevron {
   flex: 0 0 auto;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 
@@ -53,17 +53,19 @@
 /* align=start 면 펼침 표시가 제목 앞에 온다. */
 .ds-accordion--start .ds-accordion__trigger { flex-direction: row-reverse; }
 
+.ds-accordion__panel { overflow: hidden; }
+
 .ds-accordion__content {
-  padding: 0 calc(var(--spacing) * 4) calc(var(--spacing) * 4);
+  padding: 0 0 calc(var(--spacing) * 8);
   color: var(--color-text-secondary);
-  font-size: var(--text-body-2);
-  line-height: var(--leading-normal);
+  font-size: var(--text-type-body-copy-18pt-regular);
+  line-height: 1.333;
 }
 
-.ds-accordion--sm .ds-accordion__trigger { padding: calc(var(--spacing) * 3); }
-.ds-accordion--sm .ds-accordion__content { padding: 0 calc(var(--spacing) * 3) calc(var(--spacing) * 3); }
-.ds-accordion--lg .ds-accordion__trigger { padding: calc(var(--spacing) * 5); }
-.ds-accordion--lg .ds-accordion__content { padding: 0 calc(var(--spacing) * 5) calc(var(--spacing) * 5); }
+.ds-accordion--sm .ds-accordion__trigger { padding: calc(var(--spacing) * 5) 0; }
+.ds-accordion--sm .ds-accordion__content { padding: 0 0 calc(var(--spacing) * 6); }
+.ds-accordion--lg .ds-accordion__trigger { padding: calc(var(--spacing) * 7) 0; }
+.ds-accordion--lg .ds-accordion__content { padding: 0 0 calc(var(--spacing) * 10); }
 
 @media (prefers-reduced-motion: reduce) {
   .ds-accordion__chevron { transition: none; }

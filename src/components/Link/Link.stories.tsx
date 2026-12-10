@@ -12,9 +12,9 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: { href: "#", children: "Learn more about token tiers", variant: "default", size: "md", disabled: false, external: false },
+  args: { href: "#", children: "Learn more about token tiers", variant: "underline", size: "md", disabled: false, external: false },
   argTypes: {
-    variant: { control: "inline-radio", options: ["default", "inline"] },
+    variant: { control: "inline-radio", options: ["underline", "chevron"] },
     size: { control: "inline-radio", options: ["sm", "md"] },
     disabled: { control: "boolean" },
     external: { control: "boolean" },
@@ -24,30 +24,52 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {
-  args: { variant: "default" },
+export const Underline: Story = {
+  args: { variant: "underline" },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByTestId("ds-link")).toBeInTheDocument();
   },
 };
 
-export const Inline: Story = {
-  args: { variant: "inline" },
+export const Chevron: Story = {
+  args: { variant: "chevron", children: "Show more" },
 };
 
-export const Disabled: Story = { args: { disabled: true } };
+export const Disabled: Story = {
+  args: { disabled: true, children: "Learn more" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-link")).toBeInTheDocument();
+  },
+};
 
 export const External: Story = { args: { external: true } };
+
+/** Focus state — shows the focus ring on each variant. */
+export const Focus: Story = {
+  parameters: { controls: { disable: true } },
+  render: (args) => (
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+      {(["underline", "chevron"] as const).map((variant) => (
+        <Link key={variant} {...args} variant={variant} className="ds-link--focus-demo" />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const links = canvasElement.querySelectorAll("[data-testid='ds-link']");
+    links.forEach((link) => (link as HTMLElement).focus());
+  },
+};
 
 /** Every Figma variant side by side, to compare with Figma — Variant × Size. */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
     <div style={{ display: "grid", gap: 16 }}>
-      {(["default","inline"] as const).map((variant) => (
+      {(["underline", "chevron"] as const).map((variant) => (
         <div key={variant} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["sm","md"] as const).map((size) => (
+          {(["sm", "md"] as const).map((size) => (
             <Link key={size} {...args} variant={variant} size={size} />
           ))}
         </div>

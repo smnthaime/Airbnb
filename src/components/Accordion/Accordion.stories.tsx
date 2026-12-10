@@ -5,14 +5,41 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { expect, within } from "@storybook/test";
 import { Accordion } from "./Accordion";
 
+const FIGMA_URL =
+  "https://www.figma.com/design/dvJLozynMkgs51Xpwgbwig/Airbnb-UI-Kit--Community-?node-id=229-2428";
+
+const figmaItems = [
+  {
+    id: "aircover",
+    title: "What is AirCover?",
+    content: (
+      <div>
+        <p style={{ margin: "0 0 16px" }}>
+          AirCover is comprehensive protection included for free with every booking. It includes protection from Host cancellations, listing inaccuracies, and other issues like trouble checking in, as well as a 24-hour safety line.
+        </p>
+        <p style={{ margin: 0 }}>
+          <a href="#" style={{ color: "var(--color-text)", fontWeight: 510, textDecoration: "underline" }}>
+            Learn more about how AirCover protects your booking
+          </a>
+        </p>
+      </div>
+    ),
+  },
+  { id: "cancel", title: "Can I cancel my reservation?", content: "Cancellation policies vary by listing. Check the cancellation policy section on the listing page before booking." },
+  { id: "refund", title: "How do refunds work?", content: "Refunds are processed according to the listing's cancellation policy. Eligible refunds are issued to the original payment method." },
+  { id: "safety", title: "What about safety concerns?", content: "Airbnb provides a 24-hour safety line for urgent issues. Contact us immediately if you feel unsafe." },
+  { id: "changes", title: "Can I change my dates?", content: "Date changes depend on host availability. Contact your host directly to request a change." },
+];
+
 const meta = {
   title: "Components/Accordion",
   component: Accordion,
   tags: ["autodocs"],
   parameters: {
     layout: "centered",
+    design: { type: "figma", url: FIGMA_URL },
   },
-  args: { items: [{"id":"a","title":"What are the three tiers?","content":"Hexcode → Primitive → Semantic. Developers use Semantic only."},{"id":"b","title":"When a tier is missing","content":"Whatever exists is used; missing tiers are generated."},{"id":"c","title":"How are guesses marked?","content":"Every value carries its source, confidence and reason.","disabled":true}], size: "md", align: "start", disabled: false },
+  args: { items: figmaItems, size: "md", align: "end", disabled: false, defaultOpen: ["aircover"] },
   argTypes: {
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     align: { control: "inline-radio", options: ["start", "end"] },

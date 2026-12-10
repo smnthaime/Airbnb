@@ -2,10 +2,20 @@
   "$comment": "scripts/figma-tokens.mjs 가 Figma MCP 로 가져온 변수. 손으로 고치지 말고 다시 가져온다. 우리 쪽 정의는 .ds/source.json.",
   "schema_version": "1.0",
   "file_key": "dvJLozynMkgs51Xpwgbwig",
-  "imported_at": "2026-11-19T05:42:36.445Z",
+  "imported_at": "2026-12-10T10:23:50.313Z",
   "nodes": [
     "245:3518",
-    "238:2309"
+    "238:2309",
+    "245:3517",
+    "232:1780",
+    "235:2642",
+    "232:2608",
+    "234:2569",
+    "233:1944",
+    "234:1624",
+    "234:3963",
+    "232:1522",
+    "238:3324"
   ],
   "collections": [
     {
@@ -158,6 +168,41 @@
           "figmaName": "Neutral 04"
         }
       ]
+    },
+    {
+      "name": "Figma Layout",
+      "modes": [
+        {
+          "id": "f2",
+          "name": "Mode 1"
+        }
+      ],
+      "variables": [
+        {
+          "id": "figma-elevation-03",
+          "name": "elevation-03",
+          "type": "STRING",
+          "category": "SHADOW",
+          "value": "0px 6px 16px 0px #0000001F",
+          "figmaName": "Elevation 03"
+        },
+        {
+          "id": "figma-elevation-02",
+          "name": "elevation-02",
+          "type": "STRING",
+          "category": "SHADOW",
+          "value": "0px 1px 5px -363px #00000030",
+          "figmaName": "Elevation 02"
+        },
+        {
+          "id": "figma-elevation-01",
+          "name": "elevation-01",
+          "type": "STRING",
+          "category": "SHADOW",
+          "value": "0px 4px 18px 0px #0000002B",
+          "figmaName": "Elevation 01"
+        }
+      ]
     }
   ],
   "conflicts": [],
@@ -251,6 +296,258 @@
         "questions": [
           "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
         ]
+      },
+      {
+        "name": "Mirco Text/10pt Semibold",
+        "raw": "Font(family: \"SF Pro\", style: Semibold, size: 10, weight: 590, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Semibold",
+          "size": "10",
+          "weight": "590",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/12pt Semibold",
+        "raw": "Font(family: \"SF Pro\", style: Semibold, size: 12, weight: 590, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Semibold",
+          "size": "12",
+          "weight": "590",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/13pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 13, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "13",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/13pt Semibold",
+        "raw": "Font(family: \"SF Pro\", style: Semibold, size: 13, weight: 590, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Semibold",
+          "size": "13",
+          "weight": "590",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/14pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 14, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "14",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/16pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 16, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "16",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/16pt Semibold",
+        "raw": "Font(family: \"SF Pro\", style: Semibold, size: 16, weight: 590, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Semibold",
+          "size": "16",
+          "weight": "590",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/16pt Regular Underlined",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 16, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "16",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/18pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 18, weight: 400, lineHeight: 24, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "18",
+          "weight": "400",
+          "lineHeight": "24",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "24",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Body Copy/18pt Medium",
+        "raw": "Font(family: \"SF Pro\", style: Medium, size: 18, weight: 510, lineHeight: 24, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Medium",
+          "size": "18",
+          "weight": "510",
+          "lineHeight": "24",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "24",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Header/22pt Regular",
+        "raw": "Font(family: \"SF Pro\", style: Regular, size: 22, weight: 400, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Regular",
+          "size": "22",
+          "weight": "400",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
+      },
+      {
+        "name": "Header/22pt Semibold",
+        "raw": "Font(family: \"SF Pro\", style: Semibold, size: 22, weight: 590, lineHeight: 100, letterSpacing: 0)",
+        "fields": {
+          "family": "SF Pro",
+          "style": "Semibold",
+          "size": "22",
+          "weight": "590",
+          "lineHeight": "100",
+          "letterSpacing": "0"
+        },
+        "lineHeight": {
+          "status": "review-required",
+          "value": null,
+          "raw": "100",
+          "reason": "퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        },
+        "questions": [
+          "줄높이 확인: 퍼센트인지 픽셀인지 확인할 단위가 없습니다. 값 크기만으로 추측하지 않습니다."
+        ]
       }
     ],
     "questions": [
@@ -258,7 +555,23 @@
     ]
   },
   "effects": {
-    "converted": [],
+    "converted": [
+      {
+        "name": "elevation-03",
+        "raw": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)",
+        "value": "0px 6px 16px 0px #0000001F"
+      },
+      {
+        "name": "elevation-02",
+        "raw": "Effect(type: DROP_SHADOW, color: #00000030, offset: (0, 1), radius: 5, spread: -363)",
+        "value": "0px 1px 5px -363px #00000030"
+      },
+      {
+        "name": "elevation-01",
+        "raw": "Effect(type: DROP_SHADOW, color: #0000002B, offset: (0, 4), radius: 18, spread: 0)",
+        "value": "0px 4px 18px 0px #0000002B"
+      }
+    ],
     "review": []
   },
   "gradients": [],
@@ -289,6 +602,21 @@
     "Gradient 02": "",
     "Gradient 03": ",",
     "Body Copy/12pt Semibold Underlined": "Font(family: \"SF Pro\", style: Semibold, size: 12, weight: 590, lineHeight: 100, letterSpacing: 0)",
-    "Body Copy/14pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 14, weight: 590, lineHeight: 100, letterSpacing: 0)"
+    "Body Copy/14pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 14, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Mirco Text/10pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 10, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/12pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 12, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/13pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 13, weight: 400, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/13pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 13, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/14pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 14, weight: 400, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/16pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 16, weight: 400, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/16pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 16, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/16pt Regular Underlined": "Font(family: \"SF Pro\", style: Regular, size: 16, weight: 400, lineHeight: 100, letterSpacing: 0)",
+    "Body Copy/18pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 18, weight: 400, lineHeight: 24, letterSpacing: 0)",
+    "Body Copy/18pt Medium": "Font(family: \"SF Pro\", style: Medium, size: 18, weight: 510, lineHeight: 24, letterSpacing: 0)",
+    "Header/22pt Regular": "Font(family: \"SF Pro\", style: Regular, size: 22, weight: 400, lineHeight: 100, letterSpacing: 0)",
+    "Header/22pt Semibold": "Font(family: \"SF Pro\", style: Semibold, size: 22, weight: 590, lineHeight: 100, letterSpacing: 0)",
+    "Elevation 03": "Effect(type: DROP_SHADOW, color: #0000001F, offset: (0, 6), radius: 16, spread: 0)",
+    "Elevation 02": "Effect(type: DROP_SHADOW, color: #00000030, offset: (0, 1), radius: 5, spread: -363)",
+    "Elevation 01": "Effect(type: DROP_SHADOW, color: #0000002B, offset: (0, 4), radius: 18, spread: 0)"
   }
 }

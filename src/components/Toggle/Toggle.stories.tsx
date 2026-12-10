@@ -12,11 +12,12 @@ const meta = {
   parameters: {
     layout: "centered",
   },
-  args: { label: "AI descriptions", size: "md", onClick: fn() },
+  args: { label: "AI descriptions", size: "md", onCheckedChange: fn() },
   argTypes: {
-    size: { control: "inline-radio", options: ["sm", "md"] },
+    size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     checked: { control: "boolean" },
     label: { control: "text" },
+    subText: { control: "text" },
   },
 } satisfies Meta<typeof Toggle>;
 
@@ -28,7 +29,7 @@ export const Sm: Story = {
   play: async ({ args, canvasElement }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByTestId("ds-toggle"));
-    await expect(args.onClick).toHaveBeenCalledTimes(1);
+    await expect(args.onCheckedChange).toHaveBeenCalledTimes(1);
   },
 };
 
@@ -36,14 +37,26 @@ export const Md: Story = {
   args: { size: "md" },
 };
 
+export const Lg: Story = {
+  args: { size: "lg" },
+};
+
 export const Checked: Story = { args: { defaultChecked: true } };
+
+export const WithSubText: Story = {
+  args: {
+    label: "Translation",
+    subText: "Automatically translate descriptions and reviews to English",
+    size: "md",
+  },
+};
 
 /** Every Figma variant side by side, to compare with Figma — Size. */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
     <div style={{ display: "grid", gap: 16 }}>
-      {(["sm","md"] as const).map((size) => (
+      {(["sm", "md", "lg"] as const).map((size) => (
         <div key={size} style={{ display: "flex", gap: 12, alignItems: "center" }}>
           <Toggle {...args} size={size} />
         </div>

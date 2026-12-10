@@ -6,36 +6,59 @@
   font-family: var(--font-sans);
   font-size: var(--text-body-2);
   line-height: var(--leading-normal);
-  color: var(--color-primary);
+  color: var(--color-info);
   text-decoration: none;
   text-underline-offset: calc(var(--spacing) * 0.75);
   border-radius: var(--radius-sm);
   cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
 }
 
 .ds-link--md {
   font-size: var(--text-body-1);
 }
 
-.ds-link:hover {
+/* Underline variant: always underlined */
+.ds-link--underline {
+  text-decoration: underline;
+}
+
+.ds-link--underline:hover {
+  color: var(--color-primary-hover);
+}
+
+.ds-link--underline:active {
+  color: var(--color-primary-active);
+}
+
+/* Chevron variant: trailing chevron icon */
+.ds-link--chevron {
+  text-decoration: none;
+}
+
+.ds-link--chevron:hover {
   color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
-.ds-link:active {
+.ds-link--chevron:active {
   color: var(--color-primary-active);
 }
 
-/* 문장 속 링크는 색만으로 구분되지 않게 늘 밑줄을 긋는다(WCAG 1.4.1). */
-.ds-link--inline {
-  display: inline;
-  font-size: inherit;
-  text-decoration: underline;
+.ds-link__chevron {
+  flex: none;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+
+.ds-link--chevron:hover .ds-link__chevron {
+  transform: translateX(2px);
 }
 
 .ds-link:focus-visible {
-  outline: var(--border-width-thick) solid var(--color-primary);
-  outline-offset: var(--border-width-thin);
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 .ds-link--disabled,
@@ -57,4 +80,10 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ds-link__chevron {
+    transition: none;
+  }
 }

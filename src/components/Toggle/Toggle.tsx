@@ -2,10 +2,10 @@ import { forwardRef, useState } from "react";
 import type { ButtonHTMLAttributes, MouseEvent, ReactNode } from "react";
 import "./Toggle.css";
 
-export type ToggleSize = "sm" | "md";
+export type ToggleSize = "sm" | "md" | "lg";
 
 export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "defaultChecked"> {
-  /** Figma: Size */
+  /** Figma: Size — sm (32x20), md (48x32), lg (52x36) */
   size?: ToggleSize;
   /** Figma: Checked — controlled. If you pass it, you must update it yourself in onCheckedChange. */
   checked?: boolean;
@@ -14,6 +14,8 @@ export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   onCheckedChange?: (checked: boolean) => void;
   /** Text next to the switch. If omitted, children is used. If both are missing, give it an aria-label. */
   label?: string;
+  /** Optional subtext shown below the label (Figma: "Automatically translate descriptions..."). */
+  subText?: string;
   children?: ReactNode;
 }
 
@@ -24,7 +26,7 @@ export interface ToggleProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
  * becomes the accessible name, and clicking the text also switches it. Use it only for settings that apply right away (use Checkbox if a form must be submitted).
  */
 export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle(
-  { size = "md", checked, defaultChecked = false, onCheckedChange, label, className, children, onClick, type = "button", ...rest },
+  { size = "md", checked, defaultChecked = false, onCheckedChange, label, subText, className, children, onClick, type = "button", ...rest },
   ref,
 ) {
   const [inner, setInner] = useState(defaultChecked);
@@ -45,7 +47,12 @@ export const Toggle = forwardRef<HTMLButtonElement, ToggleProps>(function Toggle
       <span className="ds-toggle__track" aria-hidden>
         <span className="ds-toggle__thumb" />
       </span>
-      {text ? <span className="ds-toggle__label">{text}</span> : null}
+      {text ? (
+        <span className="ds-toggle__text-group">
+          <span className="ds-toggle__label">{text}</span>
+          {subText ? <span className="ds-toggle__subtext">{subText}</span> : null}
+        </span>
+      ) : null}
     </button>
   );
 });

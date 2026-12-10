@@ -3,11 +3,11 @@ import type { AnchorHTMLAttributes, ReactNode } from "react";
 import "./Link.css";
 import { useText } from "../../lib/i18n";
 
-export type LinkVariant = "default" | "inline";
+export type LinkVariant = "underline" | "chevron";
 export type LinkSize = "sm" | "md";
 
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
-  /** Figma: Variant — `inline` is a link inside a sentence (always underlined). */
+  /** Figma: Variant — `underline` is always underlined, `chevron` has trailing chevron icon. */
   variant?: LinkVariant;
   /** Figma: Size */
   size?: LinkSize;
@@ -25,7 +25,7 @@ export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
  * changing only the class would still take you to the page when clicked.
  */
 export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-  { variant = "default", size = "md", disabled = false, external = false, className, children, href, target, rel, ...rest },
+  { variant = "underline", size = "md", disabled = false, external = false, className, children, href, target, rel, ...rest },
   ref,
 ) {
   const t = useText();
@@ -53,6 +53,11 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
       {...rest}
     >
       {children}
+      {variant === "chevron" ? (
+        <svg className="ds-link__chevron" viewBox="0 0 16 16" width="16" height="16" aria-hidden focusable="false">
+          <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      ) : null}
       {external ? (
         <>
           <svg className="ds-link__external" viewBox="0 0 16 16" width="12" height="12" aria-hidden focusable="false">

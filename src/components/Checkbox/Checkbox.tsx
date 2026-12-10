@@ -10,6 +10,8 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
   invalid?: boolean;
   /** The text shown next to the box. If it is not given, children is used instead. */
   label?: string;
+  /** Optional subtext shown below the label (Figma: "A sleeping space and common areas…"). */
+  subText?: string;
   children?: ReactNode;
 }
 
@@ -21,7 +23,7 @@ export interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement
  * `indeterminate` is a DOM property, not an HTML attribute, so it is set in an effect.
  */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { indeterminate = false, invalid = false, label, className, children, id: idProp, ...rest },
+  { indeterminate = false, invalid = false, label, subText, className, children, id: idProp, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -46,9 +48,12 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         {...rest}
       />
       {text ? (
-        <label className="ds-checkbox__label" htmlFor={id}>
-          {text}
-        </label>
+        <div className="ds-checkbox__text-group">
+          <label className="ds-checkbox__label" htmlFor={id}>
+            {text}
+          </label>
+          {subText ? <p className="ds-checkbox__subtext">{subText}</p> : null}
+        </div>
       ) : null}
     </div>
   );

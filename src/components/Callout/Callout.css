@@ -1,0 +1,110 @@
+/* Callout — semantic/layout tokens only. No primitive hex codes (G1). */
+
+.ds-callout {
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  padding: calc(var(--spacing) * 6);
+  font-family: var(--font-sans);
+}
+
+/* ── Cancelation ── */
+.ds-callout--cancelation {
+  width: calc(var(--spacing) * 90);
+}
+
+.ds-callout__cancelation {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 6);
+}
+
+.ds-callout__title {
+  font-size: var(--text-type-body-copy-18pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-18pt-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-callout__reservation {
+  display: flex;
+  gap: calc(var(--spacing) * 4);
+  align-items: flex-start;
+}
+
+.ds-callout__image-placeholder {
+  width: calc(var(--spacing) * 27);
+  height: calc(var(--spacing) * 18);
+  background: var(--color-neutral-03);
+  border-radius: var(--radius-lg);
+  flex-shrink: 0;
+}
+
+.ds-callout__reservation-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 0.5);
+  flex: 1;
+  min-width: 0;
+}
+
+.ds-callout__status {
+  font-size: var(--text-type-body-copy-12pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-12pt-semibold);
+  color: var(--color-danger);
+  margin: 0;
+}
+
+.ds-callout__stay-info {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-callout__stay-name {
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  color: var(--color-text);
+  margin: 0;
+}
+
+.ds-callout__reservation-code {
+  font-size: var(--text-type-body-copy-12pt-regular);
+  font-weight: var(--font-weight-type-body-copy-12pt-regular);
+  color: var(--color-text);
+  margin: 0;
+}
+
+/* ── Property Highlight ── */
+.ds-callout--propertyHighlight {
+  width: calc(var(--spacing) * 87);
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-callout__highlight {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--spacing) * 2);
+  width: 100%;
+}
+
+.ds-callout__message {
+  flex: 1;
+  font-size: var(--text-type-body-copy-16pt-regular);
+  font-weight: var(--font-weight-type-body-copy-16pt-regular);
+  color: var(--color-text);
+  margin: 0;
+  line-height: var(--leading-normal);
+}
+
+.ds-callout__message strong {
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+}
+
+.ds-callout__diamond {
+  flex-shrink: 0;
+  width: calc(var(--spacing) * 8);
+  height: calc(var(--spacing) * 8);
+}

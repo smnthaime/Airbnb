@@ -1,0 +1,102 @@
+/* Tiles — semantic/layout tokens only. No primitive hex codes (G1). */
+
+.ds-tiles {
+  display: inline-flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+  color: var(--color-text);
+  box-sizing: border-box;
+  cursor: default;
+  user-select: none;
+}
+
+/* ── Property Type tile (166×123) ── */
+.ds-tiles--propertyType {
+  width: calc(var(--spacing) * 41.5); /* ~166px */
+  height: calc(var(--spacing) * 30.75); /* ~123px */
+  padding: calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  gap: calc(var(--spacing) * 2);
+}
+
+.ds-tiles--propertyType .ds-tiles__icon {
+  flex-shrink: 0;
+}
+
+.ds-tiles--propertyType .ds-tiles__label {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  margin-top: auto;
+}
+
+/* ── Sleep Card tile (207×143) ── */
+.ds-tiles--sleepCard {
+  width: calc(var(--spacing) * 51.75); /* ~207px */
+  height: calc(var(--spacing) * 35.75); /* ~143px */
+  padding: calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  gap: calc(var(--spacing) * 3);
+}
+
+.ds-tiles--sleepCard .ds-tiles__icon {
+  flex-shrink: 0;
+}
+
+.ds-tiles__sleep-content {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  margin-top: auto;
+}
+
+.ds-tiles__title {
+  font-size: var(--text-type-body-copy-16pt-semibold);
+  font-weight: var(--font-weight-type-body-copy-16pt-semibold);
+  line-height: 1;
+}
+
+.ds-tiles__subtitle {
+  font-size: var(--text-type-body-copy-14pt-regular);
+  font-weight: var(--font-weight-type-body-copy-14pt-regular);
+  color: var(--color-text-secondary);
+  line-height: 1;
+}
+
+/* ── Sleep Areas tile (24×24 icon only) ── */
+.ds-tiles--sleepAreas {
+  width: calc(var(--spacing) * 6); /* 24px */
+  height: calc(var(--spacing) * 6); /* 24px */
+}
+
+.ds-tiles--sleepAreas .ds-tiles__icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* ── Interactive states ── */
+.ds-tiles[role="button"] {
+  cursor: pointer;
+}
+
+.ds-tiles[role="button"]:hover {
+  background: var(--color-neutral-01);
+}
+
+.ds-tiles[role="button"]:active {
+  background: var(--color-neutral-02);
+}
+
+.ds-tiles[role="button"]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Disabled ── */
+.ds-tiles--disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}

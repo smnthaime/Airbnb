@@ -1,0 +1,92 @@
+/* Chip — semantic/layout tokens only. No primitive hex codes (G1). */
+
+.ds-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 1.5);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--text-type-body-copy-14pt-regular);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+              background-color var(--duration-fast) var(--ease-standard),
+              color var(--duration-fast) var(--ease-standard);
+}
+
+.ds-chip:focus-visible {
+  outline: calc(var(--spacing) * 0.5) solid var(--color-primary);
+  outline-offset: calc(var(--spacing) * 0.5);
+  box-shadow: 0 0 0 var(--spacing) var(--color-surface);
+}
+
+/* Focus ring: double outline (thin ring + gap) using --color-primary per kit convention */
+
+/* ── Default Chip ── */
+.ds-chip--default {
+  height: calc(var(--spacing) * 10);
+  padding: calc(var(--spacing) * 2.5) calc(var(--spacing) * 5);
+  border: var(--border-width-thin) solid var(--color-text);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.ds-chip--default:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+/* ── Default Chip: disabled ── */
+.ds-chip--default:disabled {
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+}
+
+/* ── Default Chip: selected ── */
+.ds-chip--default.ds-chip--selected {
+  background: var(--color-text);
+  color: var(--color-surface);
+  border-color: var(--color-text);
+}
+
+/* ── Map Chip ── */
+.ds-chip--map {
+  height: calc(var(--spacing) * 7.25);
+  padding: calc(var(--spacing) * 1.5) calc(var(--spacing) * 3);
+  border: var(--border-width-thin) solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-elevation-02);
+  font-weight: var(--font-weight-type-body-copy-14pt-semibold);
+}
+
+.ds-chip--map:hover:not(:disabled) {
+  border-color: var(--color-text);
+}
+
+/* ── Map Chip: disabled ── */
+.ds-chip--map:disabled {
+  background: var(--color-bg);
+  border-color: var(--color-border);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* ── Map Chip: selected ── */
+.ds-chip--map.ds-chip--selected {
+  background: var(--color-text);
+  color: var(--color-surface);
+  border-color: var(--color-text);
+}
+
+/* ── Map Chip: favorited ── */
+.ds-chip--map.ds-chip--favorited {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  box-shadow: var(--shadow-elevation-03);
+}
+
+.ds-chip__heart {
+  flex: 0 0 auto;
+}

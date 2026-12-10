@@ -1,0 +1,59 @@
+.ds-buttons-showcase {
+  font-family: var(--font-sans);
+  color: var(--color-text);
+}
+
+.ds-buttons-showcase__title {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-bold);
+  margin: 0 0 calc(var(--spacing) * 2) 0;
+}
+
+.ds-buttons-showcase__description {
+  font-size: var(--text-body-1);
+  color: var(--color-text-secondary);
+  margin: 0 0 calc(var(--spacing) * 6) 0;
+}
+
+.ds-buttons-showcase__headers {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 30) repeat(6, 1fr);
+  gap: calc(var(--spacing) * 3);
+  margin-bottom: calc(var(--spacing) * 4);
+}
+
+.ds-buttons-showcase__header {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.ds-buttons-showcase__group {
+  margin-bottom: calc(var(--spacing) * 6);
+}
+
+.ds-buttons-showcase__group-title {
+  font-size: var(--text-body-2);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
+  margin: 0 0 calc(var(--spacing) * 3) 0;
+}
+
+.ds-buttons-showcase__row {
+  display: grid;
+  grid-template-columns: calc(var(--spacing) * 30) repeat(6, 1fr);
+  gap: calc(var(--spacing) * 3);
+  align-items: center;
+  margin-bottom: calc(var(--spacing) * 3);
+}
+
+.ds-buttons-showcase__row-label {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+}
+
+.ds-buttons-showcase__cell {
+  display: flex;
+  justify-content: center;
+}

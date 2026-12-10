@@ -6,7 +6,7 @@ import { expect, fn, userEvent, within } from "@storybook/test";
 import { Button } from "./Button";
 
 const FIGMA_URL =
-  "https://www.figma.com/design/SAMPLEKEY123/?node-id=0-4856";
+  "https://www.figma.com/design/dvJLozynMkgs51Xpwgbwig/Airbnb-UI-Kit--Community-?node-id=232-1522";
 
 const meta = {
   title: "Components/Button",
@@ -17,11 +17,11 @@ const meta = {
     design: { type: "figma", url: FIGMA_URL },
     docs: { description: { component: "A button that runs the main action. Use only one Primary button per screen." } },
   },
-  args: { variant: "primary", size: "m", hasIcon: false, children: "Button", onClick: fn() },
+  args: { variant: "primary", size: "m", children: "Button", onClick: fn() },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary", "outline", "tertiary"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "tertiary"] },
     size: { control: "inline-radio", options: ["l", "m", "s"] },
-    hasIcon: { control: "boolean" },
+    fullWidth: { control: "boolean" },
     children: { control: "text" },
   },
 } satisfies Meta<typeof Button>;
@@ -40,26 +40,58 @@ export const Primary: Story = {
 
 export const Secondary: Story = {
   args: { variant: "secondary" },
-};
-
-export const Outline: Story = {
-  args: { variant: "outline" },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByTestId("ds-button"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
 };
 
 export const Tertiary: Story = {
   args: { variant: "tertiary" },
+  play: async ({ args, canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByTestId("ds-button"));
+    await expect(args.onClick).toHaveBeenCalledTimes(1);
+  },
 };
 
-export const HasIcon: Story = { args: { hasIcon: true } };
+export const Loading: Story = {
+  args: { loading: true },
+};
+
+export const Disabled: Story = {
+  args: { disabled: true, children: "Button" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByTestId("ds-button")).toBeInTheDocument();
+  },
+};
+
+/** Focus state — shows the focus ring on each variant. */
+export const Focus: Story = {
+  parameters: { controls: { disable: true } },
+  render: (args) => (
+    <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
+      {(["primary", "secondary", "tertiary"] as const).map((variant) => (
+        <Button key={variant} {...args} variant={variant} className="ds-button--focus-demo" />
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const buttons = canvasElement.querySelectorAll("[data-testid='ds-button']");
+    buttons.forEach((btn) => (btn as HTMLButtonElement).focus());
+  },
+};
 
 /** Every Figma variant side by side, to compare with Figma — Type × Size. */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },
   render: (args) => (
     <div style={{ display: "grid", gap: 16 }}>
-      {(["primary","secondary","outline","tertiary"] as const).map((variant) => (
+      {(["primary", "secondary", "tertiary"] as const).map((variant) => (
         <div key={variant} style={{ display: "flex", gap: 12, alignItems: "center" }}>
-          {(["l","m","s"] as const).map((size) => (
+          {(["l", "m", "s"] as const).map((size) => (
             <Button key={size} {...args} variant={variant} size={size} />
           ))}
         </div>

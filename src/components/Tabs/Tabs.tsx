@@ -3,19 +3,21 @@ import type { HTMLAttributes, KeyboardEvent, ReactNode } from "react";
 import "./Tabs.css";
 import { useText } from "../../lib/i18n";
 
-export type TabsVariant = "line" | "contained";
+export type TabsVariant = "underline" | "pill";
 export type TabsSize = "sm" | "md";
 export type TabsOrientation = "horizontal" | "vertical";
 
 export interface TabItem {
   id: string;
   label: string;
-  content: ReactNode;
+  /** Optional icon shown in underline variant (Figma: Dome icon). */
+  icon?: ReactNode;
+  content?: ReactNode;
   disabled?: boolean;
 }
 
 export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
-  /** Figma: Variant */
+  /** Figma: Variant — "underline" (icon + label + underline) or "pill" (rounded container) */
   variant?: TabsVariant;
   /** Figma: Size */
   size?: TabsSize;
@@ -37,7 +39,7 @@ export interface TabsProps extends HTMLAttributes<HTMLDivElement> {
  * The arrow direction follows orientation (←→ when horizontal, ↑↓ when vertical).
  */
 export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
-  { variant = "line", size = "md", orientation = "horizontal", items = [], defaultTab, onTabChange, label: labelProp, className, children, ...rest },
+  { variant = "underline", size = "md", orientation = "horizontal", items = [], defaultTab, onTabChange, label: labelProp, className, children, ...rest },
   ref,
 ) {
   const t = useText();
@@ -67,7 +69,6 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
     e.preventDefault();
     const item = items[target];
     if (!item) return;
-    // 이동하면 바로 선택한다(automatic activation). 패널이 무거우면 수동 활성으로 바꿀 것.
     select(item.id);
     tabs.current[target]?.focus();
   };
@@ -93,32 +94,33 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(function Tabs(
               className="ds-tabs__tab"
               aria-selected={selected}
               aria-controls={`${base}-p-${item.id}`}
-              // roving tabindex: 선택된 탭만 Tab 키로 들어온다.
               tabIndex={selected ? 0 : -1}
               disabled={item.disabled}
               onClick={() => select(item.id)}
               onKeyDown={(e) => onKeyDown(e, i)}
             >
-              {item.label}
+              {item.icon && <span className="ds-tabs__icon">{item.icon}</span>}
+              <span className="ds-tabs__label">{item.label}</span>
             </button>
           );
         })}
       </div>
 
-      {items.map((item) => (
-        <div
-          key={item.id}
-          role="tabpanel"
-          id={`${base}-p-${item.id}`}
-          aria-labelledby={`${base}-t-${item.id}`}
-          className="ds-tabs__panel"
-          hidden={item.id !== active}
-          // 패널 자체가 포커스를 받아야 탭에서 내용으로 넘어갈 수 있다.
-          tabIndex={0}
-        >
-          {item.content}
-        </div>
-      ))}
+      {items.map((item) =>
+        item.content ? (
+          <div
+            key={item.id}
+            role="tabpanel"
+            id={`${base}-p-${item.id}`}
+            aria-labelledby={`${base}-t-${item.id}`}
+            className="ds-tabs__panel"
+            hidden={item.id !== active}
+            tabIndex={0}
+          >
+            {item.content}
+          </div>
+        ) : null,
+      )}
       {children}
     </div>
   );

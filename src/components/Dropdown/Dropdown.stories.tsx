@@ -42,6 +42,16 @@ export const Disabled: Story = { args: { disabled: true } };
 
 export const Invalid: Story = { args: { invalid: true } };
 
+export const Focused: Story = {
+  args: { type: "default" },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const dropdown = canvas.getByTestId("ds-dropdown");
+    const trigger = dropdown.querySelector("button") as HTMLButtonElement;
+    trigger?.focus();
+  },
+};
+
 /** Every Figma variant side by side, to compare with Figma — Type × Size. */
 export const Matrix: Story = {
   parameters: { controls: { disable: true } },

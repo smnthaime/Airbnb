@@ -26,6 +26,20 @@
 
 .ds-checkbox__label {
   cursor: pointer;
+  font-size: var(--text-body-1);
+}
+
+.ds-checkbox__text-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding-top: calc(var(--spacing) * 0.5);
+}
+
+.ds-checkbox__subtext {
+  font-size: var(--text-body-2);
+  color: var(--color-text-secondary);
+  margin: 0;
 }
 
 .ds-checkbox__field:disabled,

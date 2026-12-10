@@ -3,67 +3,166 @@ import type { HTMLAttributes, ReactNode } from "react";
 import "./Tooltip.css";
 
 export type TooltipAlign = "top" | "bottom" | "left" | "right";
+export type TooltipVariant = "light" | "dark";
 
-export interface TooltipProps extends HTMLAttributes<HTMLSpanElement> {
-  /** Figma: Align */
+export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Figma: Align — arrow position */
   align?: TooltipAlign;
+  /** Figma: light/dark variant */
+  variant?: TooltipVariant;
+  /** Optional title shown in semibold above the description. */
+  title?: string;
   /** The description shown in the bubble. */
   label?: string;
-  /** The element the description belongs to. */
+  /** When provided, shows a close button and calls this when closed. */
+  onClose?: () => void;
+  /** Controlled open state. When omitted, tooltip manages its own state. */
+  open?: boolean;
+  /** The element that triggers the tooltip. */
   children?: ReactNode;
 }
 
 /**
- * A short hint that appears when you hover over or focus an element.
+ * A tooltip displays additional, contextual information about a specific element
+ * when the user clicks on it. Supports light/dark variants, arrow positions,
+ * optional title, and optional close button.
  *
- * If it opened only on `hover`, keyboard users could never see it, so it also opens on `focus`.
- * Don't put buttons or links inside. If people need to interact with it, use Toggletip or Popover.
+ * Click the anchor to open. Close via X button, Escape key, or clicking outside.
  */
-export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Tooltip(
-  { align = "top", label, className, children, ...rest },
+export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(function Tooltip(
+  {
+    align = "top",
+    variant = "light",
+    title,
+    label,
+    onClose,
+    open: controlledOpen,
+    className,
+    children,
+    ...rest
+  },
   ref,
 ) {
   const id = useId();
-  const [open, setOpen] = useState(false);
-  const holder = useRef<HTMLSpanElement | null>(null);
+  const [internalOpen, setInternalOpen] = useState(false);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const isControlled = controlledOpen !== undefined;
+  const isOpen = isControlled ? controlledOpen : internalOpen;
 
-  const close = useCallback(() => setOpen(false), []);
+  const setOpen = useCallback(
+    (value: boolean) => {
+      if (!isControlled) setInternalOpen(value);
+    },
+    [isControlled],
+  );
 
-  // Esc 로 닫힌다. 열려 있을 때만 듣는다.
+  const close = useCallback(() => {
+    setOpen(false);
+    onClose?.();
+  }, [setOpen, onClose]);
+
+  const toggle = useCallback(() => {
+    setOpen(!isOpen);
+  }, [isOpen, setOpen]);
+
+  // Close on Escape
   useEffect(() => {
-    if (!open) return undefined;
+    if (!isOpen) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, close]);
+  }, [isOpen, close]);
 
-  const classes = ["ds-tooltip", `ds-tooltip--${align}`, className].filter(Boolean).join(" ");
+  // Close on outside click
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onClick = (e: MouseEvent) => {
+      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+        close();
+      }
+    };
+    document.addEventListener("mousedown", onClick);
+    return () => document.removeEventListener("mousedown", onClick);
+  }, [isOpen, close]);
+
+  const classes = [
+    "ds-tooltip",
+    `ds-tooltip--${align}`,
+    `ds-tooltip--${variant}`,
+    isOpen ? "ds-tooltip--open" : null,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <span
+    <div
       ref={(node) => {
-        holder.current = node;
+        wrapperRef.current = node;
         if (typeof ref === "function") ref(node);
         else if (ref) ref.current = node;
       }}
       className={classes}
       data-testid="ds-tooltip"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={close}
-      onFocus={() => setOpen(true)}
-      onBlur={close}
       {...rest}
     >
-      <span className="ds-tooltip__anchor" aria-describedby={label ? id : undefined} tabIndex={0}>
+      <div
+        className="ds-tooltip__anchor"
+        onClick={toggle}
+        role="button"
+        tabIndex={0}
+        aria-describedby={label ? id : undefined}
+        aria-expanded={isOpen}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggle();
+          }
+        }}
+      >
         {children}
-      </span>
-      {label ? (
-        <span id={id} role="tooltip" className="ds-tooltip__bubble" hidden={!open}>
-          {label}
-        </span>
+      </div>
+
+      {isOpen && (label || title) ? (
+        <div id={id} role="tooltip" className="ds-tooltip__bubble">
+          <div className="ds-tooltip__arrow" />
+          {(title || onClose) && (
+            <div className="ds-tooltip__header">
+              {title && <span className="ds-tooltip__title">{title}</span>}
+              {onClose && (
+                <button
+                  type="button"
+                  className="ds-tooltip__close"
+                  aria-label="Close tooltip"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    close();
+                  }}
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    aria-hidden
+                    focusable="false"
+                  >
+                    <path
+                      d="M4 4l8 8M12 4l-8 8"
+                      stroke="currentColor"
+                      strokeWidth={1.5}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                </button>
+              )}
+            </div>
+          )}
+          {label && <p className="ds-tooltip__label">{label}</p>}
+        </div>
       ) : null}
-    </span>
+    </div>
   );
 });
