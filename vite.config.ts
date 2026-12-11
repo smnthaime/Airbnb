@@ -3,33 +3,16 @@ import tailwindcss from "@tailwindcss/vite";
 import { cpSync, existsSync, renameSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { join, resolve } from "node:path";
-import { escapeHtml, readWebProject, webPageModule } from "./scripts/lib/web-project.mjs";
 
 export default defineConfig(({ isPreview }) => {
   const root = fileURLToPath(new URL(".", import.meta.url));
-  let web = null;
-  if (!isPreview) {
-    try { web = readWebProject(root); } catch { web = null; }
-  }
-
   const websiteDir = join(root, "website");
-  const hasPlainHtml = !web && existsSync(join(websiteDir, "index.html"));
+  const hasPlainHtml = existsSync(join(websiteDir, "index.html"));
 
   return {
     appType: "spa",
     plugins: [
       tailwindcss(),
-      {
-        name: "approved-page-entry",
-        resolveId(id: string) { if (id === "virtual:ds-page") return "\0virtual:ds-page"; },
-        load(id: string) {
-          if (id === "\0virtual:ds-page" && web) return webPageModule(web);
-        },
-        transformIndexHtml(html: string) {
-          if (!web) return html;
-          return html.replaceAll("__WEB_TITLE__", escapeHtml(web.title)).replaceAll("__WEB_LOCALE__", escapeHtml(web.locale));
-        },
-      },
       {
         name: "plain-website-post-build",
         closeBundle() {
