@@ -1,7 +1,7 @@
 ---
 kind: typography
 revision: 1
-status: review-required
+status: approved
 source_url: https://www.figma.com/design/dvJLozynMkgs51Xpwgbwig/Airbnb-UI-Kit--Community-?node-id=245-3517&m=dev
 typography_hash: pending
 base_hash: pending
@@ -19,13 +19,12 @@ Figma 파일/노드·조회 시점: Airbnb UI Kit Community, node 245:3517 (Typo
 <!-- typography-mappings:start -->
 | 기존 CSS 토큰 | Figma 스타일 이름 | 필드 | 원본 값 | 단위/참조 확인 | 근거 |
 |---|---|---|---|---|---|
-| --font-sans | Body Copy/18pt Semibold | fontFamily | "SF Pro" | - | 모든 스타일이 SF Pro 사용 |
-| --text-body-2 | Body Copy/14pt Regular | size | 14 | px | 본문 작은 크기 |
-| --text-body-1 | Body Copy/16pt Regular | size | 16 | px | 본문 기본 크기 |
-| --text-title | Header/22pt Semibold | size | 22 | px | 제목 크기 |
+| --text-body-2 | Body Copy/14pt Regular | size | 14 | - | 본문 작은 크기 |
+| --text-body-1 | Body Copy/16pt Regular | size | 16 | - | 본문 기본 크기 |
+| --text-title | Header/22pt Semibold | size | 22 | - | 제목 크기 |
 | --font-weight-regular | Body Copy/16pt Regular | weight | 400 | - | Regular = 400 |
 | --font-weight-medium | Body Copy/18pt Medium | weight | 510 | - | Medium = 510 |
-| --leading-normal | Body Copy/18pt Regular | lineHeight | 24 | px → 1.333 | 24px / 18px = 1.333 |
+| --leading-normal | Body Copy/18pt Regular | lineHeight | 1.333 | - | 24px / 18px = 1.333 |
 <!-- typography-mappings:end -->
 
 추가 필요 토큰 (기존에 없음):

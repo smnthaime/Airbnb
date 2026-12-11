@@ -1,2 +1,2 @@
-export { TextInput } from "./TextInput";
-export type { TextInputProps } from "./TextInput";
+export { TextInput } from "./TextInput.tsx";
+export type { TextInputProps } from "./TextInput.tsx";

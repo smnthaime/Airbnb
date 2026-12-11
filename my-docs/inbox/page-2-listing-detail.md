@@ -18,7 +18,7 @@ The Figma frame holds a real host name, an Instagram name and a licence number. 
 
 ## 2. Do you have a Figma link for each page?
 
-- Listing Detail: https://www.figma.com/design/zrqq2F92iVtCoxKzj4b8Pm/testing-Airbnb-UI-Kit--Community-?node-id=812-393
+- Listing Detail: https://www.figma.com/design/dvJLozynMkgs51Xpwgbwig/Airbnb-UI-Kit--Community-?node-id=351-4553&m=dev
 
 ## 3. What sections does each page have?
 

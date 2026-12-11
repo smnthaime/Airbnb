@@ -18,7 +18,7 @@ Part 4 is not in Figma. Figma shows what a thing looks like, not what it does, s
 
 ## 2. Do you have a Figma link for each page?
 
-- Home: https://www.figma.com/design/zrqq2F92iVtCoxKzj4b8Pm/testing-Airbnb-UI-Kit--Community-?node-id=389-2752
+- Home: https://www.figma.com/design/dvJLozynMkgs51Xpwgbwig/Airbnb-UI-Kit--Community-?node-id=352-6012&m=dev 
 
 ## 3. What sections does each page have?
 
@@ -43,23 +43,14 @@ Reservation cards (the Figma shows the same placeholder reservation 4 times):
 
 Inspiration place links, tab "Popular" (place · small text):
 
-- Washington · Apartment rentals
-- West Palm Beach · Cottage rentals
-- Savannah · Villa rentals
-- Manhattan · Vacation rentals
-- Kansas City · Apartment rentals
-- Destin · House rentals
-- Amsterdam · Cabin rentals
-- St. Petersburg · Vacation rentals
-- Las Vegas · House rentals
-- Cartagena · Villa rentals
-- Milan · Condo rentals
-- Pocono Mountains · Monthly Rentals
-- Sacramento · Apartment rentals
-- Jersey City · House rentals
-- Broken Bow · Cottage rentals
-- Osaka · House rentals
-- Sarasota · House rentals
+- Seoul · Apartment rentals
+- Busan · House rentals
+- Jeju Island · Villa rentals
+- Jeonju · Cottage rentals
+- Gangneung · House rentals
+- Sokcho · Apartment rentals
+- Gyeongju · Vacation rentals
+- Yangyang · Cabin rentals
 
 Footer links:
 
@@ -71,24 +62,26 @@ Footer links:
 
 **Home**
 
-- Header, logo: goes to /
 - Header, "Become a Host" link: nothing, just shows it
 - Header, globe button: nothing, just shows it
 - Header, menu button: nothing, just shows it
-- Hero, service tabs: the clicked tab becomes the selected tab. Nothing else changes.
-- Hero, "Where" field: people can type a place
-- Hero, "Check-in", "Check-out" and "Who" fields: nothing, just shows them
+- Hero, logo: goes to /
+- , "Where" field: people can type a place
+- Hero, "Check-in" and "Check-out" fields: clicking opens a calendar where you can choose your date
+- Hero, "Who" field: nothing, just shows it (Note: remove if you removed this field from your design)
 - Hero, search button: shows only the stay cards whose place has the typed word. If nothing matches, shows "No stays found."
 - Your reservations, the row of cards: scrolls sideways
 - Your reservations, a reservation card: nothing, just shows it
-- Stay in Seoul, chips: the clicked chip becomes the selected chip. The cards don't change.
-- Stay in Seoul, a stay card: nothing, just shows it
-- Stay in Seoul, heart: turns full or empty when clicked. Not saved after the page reloads.
-- Stay in Seoul, picture dots: nothing, just shows them
+- Where do you want to go, globe: shows an interactive globe where you can pick which area you want to go, and it changes the "Stay in [Place]" heading
+- Stay in [Place], chips: the clicked chip becomes the selected chip. The cards don't change.
+- Stay in [Place], a stay card: nothing, just shows it
+- Stay in [Place], heart: turns full or empty when clicked. Not saved after the page reloads.
+- Stay in [Place], picture dots: nothing, just shows them
 - Inspiration, tabs: the clicked tab becomes the selected tab. The list doesn't change.
 - Inspiration, place links: nothing, just shows them
 - Inspiration, "Show more" button: nothing, just shows it
 - Footer, links, language button, currency button, social icons: nothing, just shows them
+
 
 > **Rule for the AI:** If the Figma design shows something people can use (a button, link, icon, input box, tab, toggle…) and this part doesn't say what it does, **don't guess.** Write it as a question (`[NEEDS CLARIFICATION]`) and ask me with choices before building it. "Leave it out for now" is a fine choice.
 

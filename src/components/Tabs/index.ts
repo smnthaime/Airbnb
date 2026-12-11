@@ -1,2 +1,2 @@
-export { Tabs } from "./Tabs";
-export type { TabsProps } from "./Tabs";
+export { Tabs } from "./Tabs.tsx";
+export type { TabsProps } from "./Tabs.tsx";

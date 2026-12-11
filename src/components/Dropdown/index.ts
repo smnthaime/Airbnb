@@ -1,2 +1,2 @@
-export { Dropdown } from "./Dropdown";
-export type { DropdownProps } from "./Dropdown";
+export { Dropdown } from "./Dropdown.tsx";
+export type { DropdownProps } from "./Dropdown.tsx";

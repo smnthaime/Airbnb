@@ -1,2 +1,2 @@
-export { Navigation } from "./Navigation";
-export type { NavigationProps, NavigationVariant } from "./Navigation";
+export { Navigation } from "./Navigation.tsx";
+export type { NavigationProps, NavigationVariant } from "./Navigation.tsx";
