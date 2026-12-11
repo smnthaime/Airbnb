@@ -12,3 +12,6 @@ var/
 .vercel/
 dist/
 .claude/settings.local.json
+
+.vercel
+.env*
