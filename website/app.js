@@ -16,6 +16,15 @@
     });
   });
 
+  // Stay cards: clicking navigates to listing.html (except heart buttons).
+  document.querySelectorAll('.stay').forEach((card) => {
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-heart]')) return;
+      window.location.href = 'listing.html';
+    });
+  });
+
   // Service tab icons: use the files in assets/icons when they exist, otherwise keep the built-in line icons.
   document.querySelectorAll('.tab-service[data-icon]').forEach((btn) => {
     const probe = new Image();
