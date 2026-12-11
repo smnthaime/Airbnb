@@ -36,16 +36,18 @@ export default defineConfig(({ isPreview }) => {
           if (!hasPlainHtml) return;
           const outDir = resolve(root, "dist");
 
-          for (const entry of ["listing.html"]) {
-            const name = entry.replace(/\.html$/, "");
-            const nested = join(outDir, name, "index.html");
-            const target = join(outDir, entry);
-            if (existsSync(nested)) {
-              renameSync(nested, target);
-              rmSync(join(outDir, name), { recursive: true, force: true });
+          // Vite outputs to dist/website/ (preserving source folder).
+          // Move everything from dist/website/ → dist/ root for Vercel.
+          const websiteOut = join(outDir, "website");
+          if (existsSync(websiteOut)) {
+            for (const file of ["index.html", "listing.html", "app.js"]) {
+              const src = join(websiteOut, file);
+              if (existsSync(src)) renameSync(src, join(outDir, file));
             }
+            rmSync(websiteOut, { recursive: true, force: true });
           }
 
+          // Copy static assets (icons/images referenced in JS, not processed by Vite)
           const srcAssets = join(websiteDir, "assets");
           const destAssets = join(outDir, "assets");
           if (existsSync(srcAssets)) {
@@ -55,9 +57,7 @@ export default defineConfig(({ isPreview }) => {
           // Copy non-module JS (Vite only bundles <script type="module">)
           for (const jsFile of ["app.js"]) {
             const src = join(websiteDir, jsFile);
-            if (existsSync(src)) {
-              cpSync(src, join(outDir, "website", jsFile));
-            }
+            if (existsSync(src)) cpSync(src, join(outDir, jsFile));
           }
         },
       },
